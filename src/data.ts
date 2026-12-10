@@ -53,7 +53,8 @@ export type Project = {
   tools: string[]
   process: string[]
   result: string
-  live?: string
+  live?: string 
+  cover?: string
   github?: string
 }
 
@@ -61,16 +62,17 @@ export type Project = {
 export const projects: Project[] = [
   {
   id: 'instudy', type: 'web', title: 'Elya - Personal Diary', category: 'Web App · Personal Workspace', accent: 'indigo',
+  cover: '/covers/elya.jpg',
   tags: ['React', 'TypeScript', 'Tailwind'],
   overview: 'A soft, personal space that keeps journal entries, tasks, schedule, finances and a scrapbook together in one place. Work in progress.',
   role: 'Designer and developer: concept, UI design and front-end build.',
   tools: ['React', 'TypeScript', 'Tailwind CSS', 'Figma'],
   process: ['Planned the sections: Journal, Tasks, Schedule, Finance, Calendar, Vault and Scrapbook.', 'Designed a warm pastel look with handwritten touches and illustrations.', 'Built the dashboard with a card for each area.', 'Still adding features and polishing details.'],
   result: 'In progress. A working dashboard so far, with more pages coming soon.',
-  live: 'https://make-a-difference-now.vercel.app/', // Replace with your own live URL
   },
   {
   id: 'bloom', type: 'web', title: 'Make a Difference', category: 'Web · Causes & Kindness', accent: 'purple',
+  cover: '/covers/makedifference.jpg',
   tags: ['React', 'TypeScript', 'Tailwind'],
   overview: 'A gentle website that helps people find a cause and show up in their own way. It collects 30 trusted causes in one place, each linking straight to the organization doing the work, plus a News page and a message box.',
   role: 'Designer and developer: concept, illustrated UI design and front-end build.',
@@ -81,6 +83,7 @@ export const projects: Project[] = [
   },
   {
   id: 'pocket', type: 'web', title: 'Kanlungan Coffee', category: 'Web · Café Website', accent: 'amber',
+  cover: '/covers/kanlungan.jpg',
   tags: ['React', 'TypeScript', 'Tailwind'],
   overview: 'A warm, student-friendly café website: the shop’s story, a filterable menu (coffee, non-coffee and food), a student discount section, customer reviews and a contact form.',
   role: 'Designer and developer: branding, layout and front-end build.',
