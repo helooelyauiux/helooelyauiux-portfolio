@@ -7,7 +7,7 @@ export const profile = {
   email: 'helooelyauiux@gmail.com',
   // Replace public/resume.pdf with your own file (keep the name) or point this at another URL.
   resume: '/resume.pdf',
-  roles: ['Web Developer', 'UI/UX Designer', 'Product Thinker', 'Photographer'],
+  roles: ['Student', 'UI/UX Designer', 'Web Developer'],
   // Add profile URLs here and the matching icon appears in the hero automatically.
   socials: { figma: '', github: '', linkedin: '' } as Record<'figma' | 'github' | 'linkedin', string>,
 }
