@@ -49,7 +49,7 @@ export default function Projects({ filter, onFilter }: { filter: Filter; onFilte
             className={`glow-card spot acc-${p.accent} group flex min-h-[340px] flex-col overflow-hidden rounded-[26px] ${slot(i, list.length)}`}
           >
             <div className={`relative flex-1 overflow-hidden ${i === 0 && list.length > 1 ? 'min-h-[260px]' : 'min-h-[150px]'}`}>
-              <Cover type={p.type} accent={p.accent} large={i === 0 && list.length > 1} />
+              <Cover type={p.type} accent={p.accent} large={i === 0 && list.length > 1} src={p.cover} />
             </div>
             <div className="relative z-[2] grid grid-cols-[1fr_auto] items-end gap-x-4 px-6 pb-5 pt-4">
               <h3 className="text-2xl leading-tight">{p.title}</h3>
@@ -119,7 +119,7 @@ function CaseStudy({ p, list, onClose, onNav }: { p: Project; list: Project[]; o
         <button onClick={onClose} aria-label="Close case study" className="absolute right-4 top-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/50 bg-black/60 text-white transition hover:bg-white hover:text-black">
           <Close className="size-5" />
         </button>
-        <div className="group h-56 md:h-80"><Cover type={p.type} accent={p.accent} large /></div>
+        <div className="group h-56 md:h-80"><Cover type={p.type} accent={p.accent} large src={p.cover} /></div>
         <div className="px-6 pt-8 md:px-11 md:pt-10">
           <p className="font-mono text-sm tracking-wide text-soft">{p.category}</p>
           <h2 id="cs-title" className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{p.title}</h2>
