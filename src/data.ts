@@ -26,7 +26,7 @@ export const services: { n: string; title: string; text: string; filter: Filter;
   { n: '01', title: 'Web Development', text: 'Responsive, accessible sites and apps built with modern code.', filter: 'web', accent: 'teal', icon: 'code' },
   { n: '02', title: 'UI/UX Design', text: 'Interfaces rooted in clarity, empathy and a little delight.', filter: 'ui-ux', accent: 'purple', icon: 'layout' },
   { n: '03', title: 'Product Design', text: 'From early flows to polished systems ready to scale.', filter: 'all', accent: 'pink', icon: 'layers' },
-  { n: '04', title: 'Photography', text: 'Honest images, visual stories and considered art direction.', filter: 'photo', accent: 'amber', icon: 'camera' },
+  { n: '04', title: 'Photography', text: 'A creative hobby: capturing everyday moments and light.', filter: 'photo', accent: 'amber', icon: 'camera' },
 ]
 
 export const education = [
