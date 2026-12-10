@@ -17,7 +17,7 @@ function slot(i: number, count: number) {
 
 export default function Projects({ filter, onFilter }: { filter: Filter; onFilter: (f: Filter) => void }) {
   const [openId, setOpenId] = useState<string | null>(null)
-  const list = projects.filter((p) => filter === 'all' || p.type === filter)
+  const list = projects.filter((p) => filter === 'all' || p.type === filter || p.also === filter)
   const open = projects.find((p) => p.id === openId) ?? null
 
   return (

@@ -47,6 +47,7 @@ export const skills: [string, string[]][] = [
 export type Project = {
   id: string
   type: ProjectType
+  also?: ProjectType
   title: string
   category: string
   accent: Accent
@@ -75,6 +76,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bloom', type: 'web', title: 'Make a Difference', category: 'Web · Causes & Kindness', accent: 'purple',
+    also: 'ui-ux',
     cover: `${base}covers/makeadifference.jpg`,
     tags: ['React', 'TypeScript', 'Tailwind'],
     overview: 'A gentle website that helps people find a cause and show up in their own way. It collects 30 trusted causes in one place, each linking straight to the organization doing the work, plus a News page and a message box.',
@@ -86,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pocket', type: 'web', title: 'Kanlungan Coffee', category: 'Web · Café Website', accent: 'amber',
+    also: 'ui-ux',
     cover: `${base}covers/kanlungan.jpg`,
     tags: ['React', 'TypeScript', 'Tailwind'],
     overview: 'A warm, student-friendly café website: the shop’s story, a filterable menu (coffee, non-coffee and food), a student discount section, customer reviews and a contact form.',
