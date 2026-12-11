@@ -1,5 +1,5 @@
 export type Accent = 'pink' | 'purple' | 'teal' | 'amber' | 'indigo'
-export type ProjectType = 'ui-ux' | 'web' | 'photo'
+export type ProjectType = 'ui-ux' | 'web' | 'film photography' | 'product design'
 export type Filter = 'all' | ProjectType
 
 // Works both locally and when the site is deployed under a sub-folder.
@@ -28,8 +28,8 @@ export const navLinks = [
 export const services: { n: string; title: string; text: string; filter: Filter; accent: Accent; icon: 'code' | 'layout' | 'layers' | 'camera' }[] = [
   { n: '01', title: 'Web Development', text: 'Responsive, accessible sites and apps built with modern code.', filter: 'web', accent: 'teal', icon: 'code' },
   { n: '02', title: 'UI/UX Design', text: 'Interfaces rooted in clarity, empathy and a little delight.', filter: 'ui-ux', accent: 'purple', icon: 'layout' },
-  { n: '03', title: 'Product Design', text: 'From early flows to polished systems ready to scale.', filter: 'all', accent: 'pink', icon: 'layers' },
-  { n: '04', title: 'Photography', text: 'A creative hobby: capturing everyday moments and light.', filter: 'photo', accent: 'amber', icon: 'camera' },
+  { n: '03', title: 'Product Design', text: 'From early flows to polished systems ready to scale.', filter: 'product design', accent: 'pink', icon: 'layers' },
+  { n: '04', title: 'Film Photography', text: 'A creative hobby: capturing everyday moments and light.', filter: 'film photography', accent: 'amber', icon: 'camera' },
 ]
 
 export const education = [
@@ -47,7 +47,7 @@ export const skills: [string, string[]][] = [
 export type Project = {
   id: string
   type: ProjectType
-  also?: ProjectType
+  also?: ProjectType[]
   title: string
   category: string
   accent: Accent
@@ -76,7 +76,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bloom', type: 'web', title: 'Make a Difference', category: 'Web · Causes & Kindness', accent: 'purple',
-    also: 'ui-ux',
+    also: ['ui-ux', 'product design'],
     cover: `${base}covers/makeadifference.jpg`,
     tags: ['React', 'TypeScript', 'Tailwind'],
     overview: 'A gentle website that helps people find a cause and show up in their own way. It collects 30 trusted causes in one place, each linking straight to the organization doing the work, plus a News page and a message box.',
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pocket', type: 'web', title: 'Kanlungan Coffee', category: 'Web · Café Website', accent: 'amber',
-    also: 'ui-ux',
+    also: ['ui-ux', 'product design'],
     cover: `${base}covers/kanlungan.jpg`,
     tags: ['React', 'TypeScript', 'Tailwind'],
     overview: 'A warm, student-friendly café website: the shop’s story, a filterable menu (coffee, non-coffee and food), a student discount section, customer reviews and a contact form.',
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     live: 'https://kanlungan-coffee-lae7861b1-elcaffeinated.vercel.app',
   },
   {
-    id: 'golden', type: 'photo', title: 'Captured Moments', category: 'Photography · Film', accent: 'amber',
+    id: 'golden', type: 'film photography', title: 'Captured Moments', category: 'Photography · Film', accent: 'amber',
     cover: `${base}covers/candid.jpg`,
     tags: ['Film', 'Street', 'Candid'],
     overview: 'A personal film photography series capturing the most random moments of my day-to-day life, with a focus on light, color and composition. A mix of street photography, candid portraits and still life.',
@@ -110,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     id: 'campus', type: 'ui-ux', title: 'AngeLINK Website', category: 'UI-UX · Campus Services', accent: 'teal',
+    also: ['product design'],
     cover: `${base}covers/angelink.jpg`,
     tags: ['Figma', 'Research', 'Prototype'],
     overview: 'A website design that helps Holy Angel University students find campus offices and services in one place. It has a searchable directory, a GPS navigation and campus map section, announcements, and a detailed page for each office.',

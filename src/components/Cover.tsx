@@ -48,7 +48,7 @@ export default function Cover({ type, accent, large = false, src }: { type: Proj
             </>
           )}
 
-          {type === 'photo' && (
+          {type === 'film photography' && (
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
               {[220, 160, 100, 44].map((s, i) => (
                 <span key={s} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40 transition-transform duration-700 group-hover:scale-110" style={{ width: s, height: s, background: i === 3 ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.05)', transitionDelay: `${i * 40}ms` }} />

@@ -4,7 +4,7 @@ import { Arrow, Close } from '../icons'
 import Cover from './Cover'
 import { Label } from './Shared'
 
-const filters: [Filter, string][] = [['all', 'All'], ['ui-ux', 'UI-UX'], ['web', 'Web'], ['photo', 'Photo']]
+const filters: [Filter, string][] = [['all', 'All'], ['ui-ux', 'UI-UX'], ['product design', 'Product Design'], ['web', 'Web'], ['film photography', 'Film Photography']]
 
 /** Bento placement on large screens, depending on how many projects are visible. */
 function slot(i: number, count: number) {
@@ -17,7 +17,7 @@ function slot(i: number, count: number) {
 
 export default function Projects({ filter, onFilter }: { filter: Filter; onFilter: (f: Filter) => void }) {
   const [openId, setOpenId] = useState<string | null>(null)
-  const list = projects.filter((p) => filter === 'all' || p.type === filter || p.also === filter)
+  const list = projects.filter((p) => filter === 'all' || p.type === filter || p.also?.includes(filter))
   const open = projects.find((p) => p.id === openId) ?? null
 
   return (
