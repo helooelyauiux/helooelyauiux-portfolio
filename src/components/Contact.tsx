@@ -57,7 +57,7 @@ export default function Contact() {
         <p role="status" aria-live="polite" className="mt-4 min-h-[22px] text-center font-mono text-sm text-muted">{status}</p>
       </form>
 
-      <div data-r="right">
+      <div data-r="right" className="order-first lg:order-none">
         <Label accent="teal">SAY HELLO :)</Label>
         <h2 className="big !mt-9 !font-bold">Have something <em className="serif-accent font-semibold text-pink [text-shadow:0_0_28px_#f5449ab3]">interesting</em> in mind?</h2>
         <p className="lead mt-8">Tell me the rough idea. I’ll bring the curiosity, good questions, and probably a moodboard.</p>
