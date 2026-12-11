@@ -1,72 +1,82 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://make-a-difference-now.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 51 312.9298 176.4628 322.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<<
+/Annots [ 4 0 R ] /Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
 endobj
 6 0 obj
-<< /Length 2553 >>
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (Fiona Eliah Uy) /CreationDate (D:20261211143938+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261211143938+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Fiona Eliah Uy - Resume) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 1 /Kids [ 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3200
+>>
 stream
-BT /F2 30 Tf 0 g 56 770 Td (Elya) Tj ET
-BT /F1 13 Tf 0.25 g 56 736 Td (Junior Web Developer  |  UI/UX Designer) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 718 Td (Philippines  |  helooelyauiux@gmail.com) Tj ET
-BT /F2 10.5 Tf 0.55 g 56 682 Td (SUMMARY) Tj ET
-0.85 G 0.8 w 56 682 m 539 682 l S
-BT /F1 10.5 Tf 0.2 g 56 656 Td (3rd-year BSIT student specializing in Web Development, with a growing interest in UI/UX and) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 640 Td (app design. I enjoy designing user interfaces and making digital experiences both visually) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 624 Td (appealing and easy to use. Open to internships and freelance work.) Tj ET
-BT /F2 10.5 Tf 0.55 g 56 602 Td (EDUCATION) Tj ET
-0.85 G 0.8 w 56 602 m 539 602 l S
-BT /F2 11 Tf 0.05 g 56 576 Td (BSIT, Web Development) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 562 Td (Holy Angel University, Angeles City  |  Currently in 3rd year) Tj ET
-BT /F2 11 Tf 0.05 g 56 540 Td (UI/UX Design focus) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 526 Td (App interfaces and wireframing: layouts, screen organization, user-friendly design.) Tj ET
-BT /F2 10.5 Tf 0.55 g 56 500 Td (SKILLS) Tj ET
-0.85 G 0.8 w 56 500 m 539 500 l S
-BT /F2 10.5 Tf 0.05 g 56 474 Td (Design) Tj ET
-BT /F1 10.5 Tf 0.2 g 170 474 Td (Figma, Wireframing, Prototyping) Tj ET
-BT /F2 10.5 Tf 0.05 g 56 458 Td (Frontend) Tj ET
-BT /F1 10.5 Tf 0.2 g 170 458 Td (HTML, CSS, JavaScript, React) Tj ET
-BT /F2 10.5 Tf 0.05 g 56 442 Td (Backend & Tools) Tj ET
-BT /F1 10.5 Tf 0.2 g 170 442 Td (Node.js, Express, MongoDB, Python) Tj ET
-BT /F2 10.5 Tf 0.55 g 56 420 Td (SELECTED PROJECTS) Tj ET
-0.85 G 0.8 w 56 420 m 539 420 l S
-BT /F2 10.5 Tf 0.05 g 56 394 Td (InStudy Workspace) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 380 Td (Product design: research, flows, wireframes and an interactive Figma prototype.) Tj ET
-BT /F2 10.5 Tf 0.05 g 56 360 Td (Bloom Booking) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 346 Td (Full-stack booking web app \(React, Node, MongoDB\).) Tj ET
-BT /F2 10.5 Tf 0.05 g 56 326 Td (Pocket Wallet) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 312 Td (Mobile UI kit with light and dark themes.) Tj ET
-BT /F2 10.5 Tf 0.05 g 56 292 Td (Campus Hub) Tj ET
-BT /F1 10.5 Tf 0.2 g 56 278 Td (Accessible React front end for a student-life portal.) Tj ET
-BT /F2 10.5 Tf 0.55 g 56 252 Td (INTERESTS) Tj ET
-0.85 G 0.8 w 56 252 m 539 252 l S
-BT /F1 10.5 Tf 0.2 g 56 226 Td (Photography, visual storytelling, creative coding.) Tj ET
-BT /F1 8.5 Tf 0.6 g 56 190 Td (Starter resume generated from portfolio details. Replace public/resume.pdf with your own file.) Tj ET
-0.96 0.27 0.6 rg 0 836 595 6 re f
-endstream
+GauHN>BALh(4OT53)@01/nf>qOF:8jAX`faXMI!)<ISXTNTdlL/%X@VPomc=,p<C,!b5lc<ApePUT_FR5A^j/r6_h-mLnGo#/=MYT]n/"K4ZS[bf8Sb5(*7#'mEh"fX@XKHMnmKJI?5$&G[F;=fiBn%k^_D%XM361/o\nZYW(<bT<q54D8"S&J/n@,7D"cr<BU30`))s[dV)"rs+%^!HclP!GGZF(FoT\l&+0%MupfJF>SVaP'SrUi$\Fg+5iYQ;(f_^]KuZ1mRFtKrJ=Tcjp)iY>@M=ZR_==ZN?"Vrr=#?j"2paE]er/ir"1b#`ZbH>BYu*T`$8CZ!ML*lHqRT]Y3C/m$@-J+P/&I?Bu)b:6Pe%Y!kBej(:)>i5^nPhWl=2e`MR^d-2R9ETr%IBI`L%,NiH6qm.Ds_qX_&]iW;[fPcmX#ddR50Q\9@t(!A1ufY"j4^>:O%mk/>J6"T8V\YpHa[&/'!f7ViXX^T_n(VN3gKe#<2`mml(>Ac)Y"PJPVR!h?LD6&S%3)!]%l.T,tHU-:B-IX^oYHsrKK$9bF_OTYJ\r:V%K*=HC@+VpCnB@%!&F^q7SDTLVLrP:a2`H%srZhogbD]eZ&^]I:=;B``R5HRu1o=,&?qsrFB2:/%UD3#KT-]-mr>sCCd6K<K#^l4WMc7Lg9"om$::sXl7S17E6i`*Di(HTCq'?[p`![@CZKDgrS=lqr_6\q=PpSA2]66d7mZM-%B"lhYSFaAO?oIk%e+dNJ;tTf<&Da;+WPZk'Fp6Ju]N4.5_bit^1+?p/m2,<^^87NOTK^`^5[)tADgOE\XESa8gU@UF1mEHu#_9LdRrGQ@'#@B"1)s82H1C#ZQ+cIBXXesW3!aoSi@\M61l>GAC?J[F@#+MoB;ZK4j]4/^.IR"th6j:MX_J2#+gqZVqJK-3Ag*NL2iVlg0DEkG!IF$k$U1nQc6KV_htdVKX@/MqD2;KiScD1>PCWTS#q"W>FLS2)QO`<N[>-^<PM.OrZEn(EWa_T0W2<ifN36]u@f!C]jRa-rS";&<R#'[Xq$WS$$R%L`l=EA&+.,p%q.P(_WtIbhHj`l%Xl9j1oc!(d@%le",:d*.7W2`[ZLj,n)l7D@)r%ON;e+U;Kq_>;WF2No&Ydk(E@q=f7,p+Y9+h(Ede52e*p.#9m]F]H,r>D&b[@5k"#&$%[1C9fS#+(SMF8^EN.O#t8Xe#DCodZNOUJ9uEhOPt"W"%TZk?$Ge#q_A8heP`dj,;5XC*G9V`k8=LDb4NJ`+C0_Lj`Hho^tmAk2//c-D0qHtIqbPn%EAggnW4H9t6;L_:69DB"<5$X8r#FZH7XQM9?+/NL)*3N5SJ(+*+0:LlDk4d#\>V)3?"kK`JeC,>tSc\Z^)Ec-V,;gtun>NrmieR\CN'fj%;C)Y$q^m[?Y0Lk`aW/\V[(9Ud=%`NIV#0b??D>Yoa-6#UPT",0#RprA.nh/J@g?$qWo2)66bBRoG7K18FJ9qdT6l,LjXl4BSR=6%1s40@`jdoFWRJh$&lJ3ajs3%LZq+b5Np64Qmbi`gogHlN!=TsedN.oS3K=FDg6(U<tWi\@Yrb?D-9%_M(X1B+$r+QN%>'gul)1*':YQb%h)NUdjTu+`o;gXR%U"U5AY:pU&Yo9]$P3mhKMd?"Xj+M;cqL\N9Jo08>lu0ce&rB.[@AR8598JRm9'm*@,([Q^n='&iPh;O%Cj%t]X>ui[i=gJ\;`A/odY?F)V!H@9Pdp8s@JguVZFm_^CThWacA;@R)hYoA$mXGS5F!18p&8i^8!U:1L,n-YX=NhY[0V/"IYOk+abm)-QRmFPc8olB2eKh2AFt1p/GYsJ3Fc\]F3\37qrJK?C32S5B.Cn_31eOb<TLeZ;_j8i7lR(%U]SFPh<g&+P\34=d?`DNIM*<[9?$u>Z%f[\'P+<h_;lC7[ae/Ip>[2TV439SL$a4dT*%=;h'@"WjFPKpHB-;Pa'=020pt?nSsZ.8%p<i>k44iaCub7TL2e\A9\0$+A$J@X7h]t[#`2>eV2YB+[,?egB/Dpj+KT,t*\ee*DN[Jr>n.I(R0%pjb!9(I("tVn0MJNXEHfMY:/h!HH)(`+SB^4RU?`t1Ze"4`lXq(p.^A'5+<o4-Y4nSp>J[1XcsCl*,L4atM6Jo1i&N_s8/<J%"m'/$+Vc.MIEjU&?'<5"UHC>(,(,8oq3<o]fjYC^rQL??7g5XX#i)'c1\DME6>a^4RoF.*TZeCA86q!m]TTj$+J'<)5F6DEKOHY=l9855r=f/(1C8:Epp)tJ9;R,p-M?4-LB2`@Xk#(`6`f3WH0:@d]n$gJqCDj9\QUa97Ya[lj[@s8Z&=("TUWRhe1ID_q\;_E0qmU8EhsMg51I8NHq7*_aJ=L&-iRh%3k]1n3sj<>(MGqkfr$9SY6]5XK(^O%5BG+@ZoV)jndOKMb-4!>JW)(mb_cj^A\!`%EA0:0W3G'14>_j]iYJQk.T4s#[36^`@l>`@:bUoI"48d`BgWh>cB3MfAP.g8LkH:*4N\l^&R^tPn_uirk^[ujg0R:Tbe6ZHIX'2H.=LF8c:/VFiF(e)4,2-]XEVbJ[OT8Kh:MC)B&*G_/&j@+:hJH9LVoUt8(hNF_Fl\oOtLcBP>&M+Mj."K0lSPSE.*@T:'WEFlH>H_gsC$+R,J3A]%L)pL>=p#lDC-V-]To*0Z%>H?AJ%Y"pi.\2-%<#rd&NYi.XMCoqpBT7dH*4=&=)J3\6+r((jT=3c5%hZ=V)pa6G+(kp,6dDR.+.8<p3h*fTFr3lop2rtQAE7PXhM<s)8?=:VV,QW51Q)l3J<Cn1X3P,%Rm]X$1,7!/W>G'sD@Lh9>/iiXce*"4gX0,S\qH0.19$,N>m9!aBg)78:b_,DKFL6J_"I8@J]\o.grM:lOXgd8^SJhn#q2jP\cXN*=>mdX8FFf=tFe:0Gj\>Xh/!M!#Z"TaV^*lDR34=W:pF2V<A0))ISM%\sV0^D<1LNf6Tcm@i9#e0:PjbF\V4WHMuGgTN/r==tuHYG$\&$^MsSBQE_c_k09_q*LS!2J5d5@I*F]/cWm>nAZ,r!Curh'(?E80mbUGGORqRa$;NY[""8dnh<T4L0a<$@k_m3I'=sCatS'irs:,O`ICj)VrW->A)YP))5uR:9kZ8L<56PQ1Kkfdfnc)#T)-gq_CjHg;X*H?o*D:@mW3%VLrbS8N*SlKflNlX]sc%rrL*Od+n~>endstream
 endobj
 xref
-0 7
+0 10
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000251 00000 n 
-0000000348 00000 n 
-0000000450 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000507 00000 n 
+0000000728 00000 n 
+0000000796 00000 n 
+0000001087 00000 n 
+0000001146 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/ID 
+[<5141d543c037de39285a672ba5533f99><5141d543c037de39285a672ba5533f99>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 10
+>>
 startxref
-3055
+4437
 %%EOF
