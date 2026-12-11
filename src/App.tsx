@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import About from './components/About'
 import Banner from './components/Banner'
+import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
@@ -34,6 +35,7 @@ export default function App() {
         <Services onPick={setFilter} />
         <Projects filter={filter} onFilter={setFilter} />
         <Toolkit />
+        <Certifications />
         <Resume />
         <Contact />
       </main>
