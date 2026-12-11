@@ -83,7 +83,7 @@ export default function Certifications() {
         )}
       </div>
 
-      <div data-r="right">
+      <div data-r="right" className="order-first lg:order-none">
         <Label accent="amber">CERTIFICATIONS</Label>
         <h2 className="big max-w-[620px] title-glow">
           Credentials that back up what I{' '}
