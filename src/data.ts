@@ -23,6 +23,7 @@ export const navLinks = [
   { id: 'toolkit', label: 'TOOLKIT' },
   { id: 'resume', label: 'RESUME' },
   { id: 'contact', label: 'CONTACT' },
+  { id: 'certifications', label: 'CERTIFICATIONS' },
 ]
 
 export const services: { n: string; title: string; text: string; filter: Filter; accent: Accent; icon: 'code' | 'layout' | 'layers' | 'camera' }[] = [
