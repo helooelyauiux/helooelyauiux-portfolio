@@ -13,7 +13,7 @@ export function Label({ accent, children, ...rest }: { accent: Accent; children:
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <img src="/logo.webp" alt="" width={36} height={36} className="size-9 rounded-full object-cover shadow-[0_0_18px_#f5449a99] ring-1 ring-pink/60" />
+      <img src="/logo.webp" alt="" width={40} height={40} className="size-10 rounded-full bg-white/5 object-contain" />
       <span className="font-serif text-xl font-semibold italic tracking-wide">elya</span>
     </span>
   )
