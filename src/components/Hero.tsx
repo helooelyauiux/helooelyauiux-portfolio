@@ -13,8 +13,11 @@ export default function Hero() {
   return (
     <section id="home" className="relative mx-auto w-full max-w-[1523px] overflow-x-clip px-[5%] pb-10 pt-40 md:px-[74px] md:pt-[190px]">
       <div className="aurora pointer-events-none absolute -left-24 top-24 size-[420px] rounded-full bg-violet/20 blur-[120px]" aria-hidden />
-      <div ref={blob} className="pointer-events-none absolute -right-14 top-48 w-[250px] opacity-90 sm:right-0 sm:w-[340px] md:right-10 md:top-52 md:w-[420px] lg:right-[130px] lg:w-[500px]" aria-hidden>
-        <img className="blob block h-auto w-full max-w-none" src="/assets/blob.webp" alt="" width={729} height={850} fetchPriority="high" />
+      <div ref={blob} className="pointer-events-none absolute -right-10 top-44 z-0 w-[220px] opacity-40 sm:right-4 sm:w-[300px] sm:opacity-70 md:right-10 md:top-48 md:w-[340px] md:opacity-100 lg:right-[110px] lg:w-[400px]">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[32px] border border-lilac/50 bg-panel shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26]">
+          <img src="/assets/hero.webp" alt="Portrait of elya" width={864} height={1149} fetchPriority="high" className="size-full object-cover object-top" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 via-transparent to-transparent" aria-hidden />
+        </div>
       </div>
 
       <Label accent="purple" data-r>STILL BECOMING</Label>
