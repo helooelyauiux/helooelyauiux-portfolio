@@ -15,7 +15,7 @@ export default function About() {
           <img src="/assets/photo.jpg" alt="Portrait of elya" loading="lazy" className="size-full object-cover [object-position:50%_25%] transition-transform duration-700 hover:scale-105" />
         </div>
         <div className="absolute -bottom-5 -right-3 rotate-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 font-mono text-xs text-soft shadow-xl backdrop-blur md:-right-8">
-          <span className="text-pink">●</span> 3rd year SoC student
+          <span className="text-pink">●</span> Fiona Eliah Uy
         </div>
       </div>
 
