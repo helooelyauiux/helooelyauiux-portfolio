@@ -11,7 +11,7 @@ export default function About() {
     <section id="about" className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-[86px]">
       <div data-r="left" className="relative mx-auto w-full max-w-[420px]">
         <div className="absolute -inset-6 rounded-[56px] bg-violet/15 blur-3xl" aria-hidden />
-        <div className="relative h-[480px] overflow-hidden rounded-[40px] border border-lilac/50 bg-gradient-to-br from-panel to-bg shadow-[0_10px_30px_#00000066] md:h-[540px]">
+        <div className="relative h-[480px] overflow-hidden rounded-[40px] border border-lilac/50 bg-gradient-to-br from-panel to-bg shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26] md:h-[540px]">
           <img src="/assets/photo.jpg" alt="Portrait of elya" loading="lazy" className="size-full object-cover [object-position:20%_center] transition-transform duration-700 hover:scale-105" />
         </div>
         <div className="absolute -bottom-5 -right-3 rotate-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 font-mono text-xs text-soft shadow-xl backdrop-blur md:-right-8">

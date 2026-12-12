@@ -99,7 +99,8 @@ html.light {
     font-size: clamp(2.4rem, 5.6vw, 5rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; margin-top: 28px;
   }
   .lead { color: var(--muted); font-size: 18px; line-height: 1.55; }
-  .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 600; }
+  .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 600; text-shadow: 0 0 16px color-mix(in srgb, currentColor 25%, transparent); }
+  html.light .serif-accent { text-shadow: none; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 16px;
@@ -111,19 +112,19 @@ html.light {
   .btn-ghost { border: 1px solid var(--line); color: var(--soft); background: color-mix(in srgb, var(--surface) 70%, transparent); }
   .btn-ghost:hover { color: var(--fg); border-color: var(--fg); }
   .btn-amber { background: var(--amber); color: #1f1f1f; height: 56px; }
-  .btn-amber:hover { filter: brightness(1.08); }
+  .btn-amber:hover { filter: brightness(1.08); box-shadow: 0 0 18px color-mix(in srgb, var(--amber) 45%, transparent); }
 
   .glow-card {
     position: relative;
     border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
     background: color-mix(in srgb, var(--c) 7%, var(--surface));
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 14px color-mix(in srgb, var(--glow) 28%, transparent);
     transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s, border-color 0.45s;
   }
   .glow-card:hover, .glow-card:focus-within {
     transform: translateY(-8px);
     border-color: var(--c);
-    box-shadow: 0 16px 36px color-mix(in srgb, var(--c) 18%, rgba(0, 0, 0, 0.4));
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 26px color-mix(in srgb, var(--glow) 35%, transparent);
   }
   html.light .glow-card {
     background: color-mix(in srgb, var(--c) 9%, #fff);
@@ -228,3 +229,7 @@ html.js [data-r].in > [data-k] {
   border: 2px solid transparent;
   background-clip: padding-box;
 }
+
+/* Scroll animations turned off: everything is simply visible */
+html.js [data-r], html.js [data-r].in { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.js [data-r].in > [data-k] { animation: none !important; }

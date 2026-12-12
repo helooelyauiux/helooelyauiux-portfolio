@@ -127,7 +127,7 @@ export default function Certifications() {
                 key={c.title}
                 aria-hidden={!front}
                 style={style}
-                className={`col-start-1 row-start-1 flex flex-col rounded-[30px] border border-lilac/50 bg-panel p-5 shadow-[0_10px_30px_#00000066] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:p-6 ${
+                className={`col-start-1 row-start-1 flex flex-col rounded-[30px] border border-lilac/50 bg-panel p-5 shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:p-6 ${
                   k === 0 && !flying ? '' : 'pointer-events-none'
                 }`}
               >

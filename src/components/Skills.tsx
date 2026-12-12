@@ -50,7 +50,7 @@ export default function Skills({ onPick }: { onPick: (f: Filter) => void }) {
         <p className="lead mt-7 max-w-[491px]">I care about the whole product: how it looks, how it works, and how it feels to use.</p>
       </div>
 
-      <div data-r="right" className="rounded-[40px] border border-lilac/50 bg-panel p-7 shadow-[0_10px_30px_#00000066] md:rounded-[56px] md:p-12">
+      <div data-r="right" className="rounded-[40px] border border-lilac/50 bg-panel p-7 shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26] md:rounded-[56px] md:p-12">
         <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14">
           <div>
             <h3 className="mb-6 font-mono text-sm uppercase tracking-[0.08em] text-soft">Education</h3>

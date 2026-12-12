@@ -37,7 +37,7 @@ export default function Resume() {
           aria-label="Preview resume"
           className="relative block w-full cursor-pointer rounded-2xl bg-white p-8 text-left text-[#1c1826] shadow-[0_24px_60px_#00000070] transition-transform duration-500 hover:-translate-y-2 hover:-rotate-1 md:p-10"
         >
-          <span className="absolute inset-x-0 top-0 h-1.5 rounded-t-2xl bg-pink" aria-hidden />
+          <span className="absolute inset-x-0 top-0 h-1.5 rounded-t-2xl bg-teal" aria-hidden />
           <span className="block text-3xl font-extrabold tracking-tight">Elya</span>
           <span className="mt-1 block text-sm font-medium text-[#5d566b]">Junior Web Developer · UI/UX Designer</span>
           <span className="mt-6 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8398]">Education</span>

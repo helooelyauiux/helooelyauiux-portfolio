@@ -45,7 +45,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="wrap section grid items-center gap-14 lg:grid-cols-[825fr_570fr] lg:gap-[72px]">
-      <form onSubmit={submit} noValidate data-r="left" className="rounded-[40px] border border-lilac/50 bg-panel/60 p-7 shadow-[0_10px_30px_#00000066] backdrop-blur-md md:rounded-[56px] md:p-12">
+      <form onSubmit={submit} noValidate data-r="left" className="rounded-[40px] border border-lilac/50 bg-panel/60 p-7 shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26] backdrop-blur-md md:rounded-[56px] md:p-12">
         <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           <label className="field">First Name<input name="first" placeholder="Juan" autoComplete="given-name" {...err('first')} /><Msg k="first" /></label>
           <label className="field">Last Name<input name="last" placeholder="Dela Cruz" autoComplete="family-name" {...err('last')} /><Msg k="last" /></label>
