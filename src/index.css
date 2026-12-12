@@ -165,7 +165,8 @@ html.light {
 @keyframes drift { 50% { transform: translate(30px, -24px) scale(1.08); } }
 
 .blob { animation: float 8s ease-in-out infinite; -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
-.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee-rev { animation-direction: reverse; animation-duration: 55s; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .role { animation: roleIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .aurora { animation: drift 14s ease-in-out infinite; }
