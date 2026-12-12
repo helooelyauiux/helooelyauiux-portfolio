@@ -28,7 +28,7 @@ export default function App() {
       <Nav active={active} scrolled={scrolled} progress={progress} light={light} onToggleTheme={toggle} />
       <main id="main">
         <Hero />
-        <Marquee />
+        <Marquee onPick={setFilter} />
         <Banner />
         <About />
         <Skills onPick={setFilter} />
