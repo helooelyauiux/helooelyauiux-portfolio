@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { education, services, skills, type Filter } from '../data'
 import { Arrow, Camera, Code, Layers, Layout } from '../icons'
+import { burst, goToProjects, skillFilter } from '../fun'
 import { Label } from './Shared'
 
 const icons = { code: Code, layout: Layout, layers: Layers, camera: Camera }
@@ -96,7 +97,13 @@ export default function Skills({ onPick }: { onPick: (f: Filter) => void }) {
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {items.map((s) => (
-                        <span key={s} className="rounded-full border border-[color-mix(in_srgb,var(--g)_45%,transparent)] bg-[color-mix(in_srgb,var(--g)_12%,transparent)] px-3.5 py-1 font-mono text-[13px] text-fg transition hover:-translate-y-0.5 hover:border-[var(--g)]">{s}</span>
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={(e) => { burst(e.currentTarget, c); onPick(skillFilter(s, i)); setTimeout(goToProjects, 350) }}
+                          aria-label={`${s}: see related projects`}
+                          className="cursor-pointer rounded-full border border-[color-mix(in_srgb,var(--g)_45%,transparent)] bg-[color-mix(in_srgb,var(--g)_12%,transparent)] px-3.5 py-1 font-mono text-[13px] text-fg transition duration-300 hover:-translate-y-1 hover:-rotate-2 hover:scale-110 hover:border-[var(--g)] hover:shadow-[0_0_16px_var(--g)] active:scale-95"
+                        >{s}</button>
                       ))}
                     </div>
                   </div>
