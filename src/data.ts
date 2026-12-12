@@ -32,10 +32,10 @@ export const services: { n: string; title: string; text: string; filter: Filter;
   { n: '04', title: 'Film Photography', text: 'A creative hobby: capturing everyday moments and light.', filter: 'film photography', accent: 'amber', icon: 'camera' },
 ]
 
-export const education = [
-  { tag: 'DEGREE', title: 'BSIT Web Development', text: 'Holy Angel University · Angeles City' },
-  { tag: 'UI/UX DESIGN', title: 'App interfaces and Wireframing', text: 'Exploring app layouts, screen organization, and user-friendly interface design.' },
-  { tag: 'INTEREST', title: 'Photography', text: 'Documenting moments and telling stories through the lens.' },
+export const education: { tag: string; title: string; text: string; extra?: string[] }[] = [
+  { tag: '2024 – PRESENT', title: 'BSIT, Web Development', text: 'Holy Angel University · Angeles City. Currently in 3rd year.', extra: ['Associate Leader, Internal Communications · CSC-SOC (2026)', 'Executive Staff, Department of Logistics · USC-HAU'] },
+  { tag: 'FOCUS', title: 'UI/UX Design', text: 'App interfaces and wireframing: layouts, screen organization and user-friendly design.', extra: ['Figma, wireframing and prototyping', 'Student interviews and information architecture for AngeLINK'] },
+  { tag: '2023 – 2024', title: 'Senior High School', text: 'Holy Angel University · Angeles City' },
 ]
 
 export const skills: [string, string[]][] = [

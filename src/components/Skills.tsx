@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { education, services, skills, type Filter } from '../data'
 import { Arrow, Camera, Code, Layers, Layout } from '../icons'
 import { Label } from './Shared'
@@ -5,6 +6,7 @@ import { Label } from './Shared'
 const icons = { code: Code, layout: Layout, layers: Layers, camera: Camera }
 
 export default function Skills({ onPick }: { onPick: (f: Filter) => void }) {
+  const [open, setOpen] = useState(0)
   return (
     <section id="skills" className="wrap section">
       <Label accent="teal" data-r>WHAT I DO</Label>
@@ -40,39 +42,72 @@ export default function Skills({ onPick }: { onPick: (f: Filter) => void }) {
           )
         })}
       </div>
+    <div className="mt-24 grid items-start gap-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-14">
+      <div data-r="left" className="xl:sticky xl:top-32">
+        <Label accent="indigo">MY SKILLS</Label>
+        <h2 className="big max-w-[615px] !text-fg">Designer <em className="serif-accent text-lilac [text-shadow:0_0_26px_#8138ffaa]">Hands.</em></h2>
+        <p className="lead mt-7 max-w-[491px]">I care about the whole product: how it looks, how it works, and how it feels to use.</p>
+      </div>
 
-      <div className="mt-24 grid items-start gap-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-14">
-        <div data-r="left" className="xl:sticky xl:top-32">
-          <Label accent="indigo">MY SKILLS</Label>
-          <h2 className="big max-w-[615px] !text-fg">Designer <em className="serif-accent text-lilac [text-shadow:0_0_26px_#8138ffaa]">Hands.</em></h2>
-          <p className="lead mt-7 max-w-[491px]">I care about the whole product: how it looks, how it works, and how it feels to use.</p>
-        </div>
-
-        <div data-r="right" className="grid gap-12 rounded-[40px] border border-line bg-panel p-7 shadow-[0_0_22px_1px_#4b248e,inset_0_0_40px_#4b248e59] md:grid-cols-2 md:gap-x-16 md:rounded-[56px] md:p-14">
-          <div className="md:row-span-2">
-            <h3 className="mb-1.5 font-mono text-sm uppercase tracking-[0.08em] text-soft">Education</h3>
-            <ul>
-              {education.map((e) => (
-                <li key={e.title} className="border-t border-line py-5 first:border-t-0">
-                  <span className="font-mono text-sm text-lilac">{e.tag}</span>
-                  <h4 className="mt-2 text-[26px] font-medium leading-tight">{e.title}</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{e.text}</p>
-                </li>
-              ))}
-            </ul>
+      <div data-r="right" className="rounded-[40px] border border-line bg-panel p-7 shadow-[0_0_22px_1px_#4b248e,inset_0_0_40px_#4b248e59] md:rounded-[56px] md:p-12">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14">
+          <div>
+            <h3 className="mb-6 font-mono text-sm uppercase tracking-[0.08em] text-soft">Education</h3>
+            <ol className="relative ml-2 border-l border-line">
+              {education.map((e, i) => {
+                const on = open === i
+                return (
+                  <li key={e.title} className="relative pb-3 pl-7 last:pb-0">
+                    <span className={`absolute -left-[7px] top-4 size-3.5 rounded-full border-2 border-panel transition-all duration-300 ${on ? 'scale-125 bg-pink shadow-[0_0_14px_#f5449a]' : 'bg-lilac/70'}`} aria-hidden />
+                    <button
+                      type="button"
+                      onClick={() => setOpen(i)}
+                      aria-expanded={on}
+                      aria-controls={`edu-${i}`}
+                      className={`block w-full cursor-pointer rounded-2xl px-4 py-3 text-left transition-colors ${on ? 'bg-fg/10' : 'hover:bg-fg/5'}`}
+                    >
+                      <span className="font-mono text-xs tracking-wider text-lilac">{e.tag}</span>
+                      <span className="mt-1 block text-xl font-medium leading-tight">{e.title}</span>
+                    </button>
+                    <div id={`edu-${i}`} className={`grid transition-[grid-template-rows] duration-300 ${on ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                      <div className="overflow-hidden">
+                        <p className="px-4 pt-2 text-sm leading-relaxed text-soft">{e.text}</p>
+                        {e.extra && (
+                          <ul className="mt-2 space-y-1.5 px-4 pb-2 text-sm text-soft">
+                            {e.extra.map((x) => <li key={x} className="flex gap-2"><span className="text-pink" aria-hidden>›</span>{x}</li>)}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
           </div>
           <div>
-            <h3 className="mb-1.5 font-mono text-sm uppercase tracking-[0.08em] text-soft">Skills</h3>
-            {skills.map(([group, items]) => (
-              <div key={group} className="mt-5">
-                <h4 className="mb-2.5 font-mono text-sm tracking-wide text-soft">{group}</h4>
-                <div className="flex flex-wrap gap-2">{items.map((s) => <span key={s} className="chip">{s}</span>)}</div>
-              </div>
-            ))}
+            <h3 className="mb-6 font-mono text-sm uppercase tracking-[0.08em] text-soft">Skills</h3>
+            <div className="grid gap-6">
+              {skills.map(([group, items], i) => {
+                const c = ['#a78bfa', '#2dd4bf', '#fbbf24'][i % 3]
+                return (
+                  <div key={group} style={{ ['--g' as string]: c }}>
+                    <h4 className="mb-3 flex items-center gap-2.5 font-mono text-sm tracking-wide text-fg">
+                      <i className="size-2.5 rounded-full bg-[var(--g)] shadow-[0_0_10px_var(--g)]" aria-hidden />{group}
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {items.map((s) => (
+                        <span key={s} className="rounded-full border border-[color-mix(in_srgb,var(--g)_45%,transparent)] bg-[color-mix(in_srgb,var(--g)_12%,transparent)] px-3.5 py-1 font-mono text-[13px] text-fg transition hover:-translate-y-0.5 hover:border-[var(--g)]">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
-          <a href="#projects" className="btn btn-amber self-end justify-self-start">Explore my work <Arrow className="w-6" /></a>
         </div>
+        <a href="#projects" className="btn btn-amber mt-10">Explore my work <Arrow className="w-6" /></a>
       </div>
+    </div>
     </section>
   )
 }
