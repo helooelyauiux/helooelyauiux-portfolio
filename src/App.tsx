@@ -9,8 +9,7 @@ import Marquee from './components/Marquee'
 import Nav from './components/Nav'
 import Resume from './components/Resume'
 import Projects from './components/Projects'
-import Services from './components/Services'
-import Toolkit from './components/Toolkit'
+import Skills from './components/Skills'
 import { navLinks, type Filter } from './data'
 import { useReveal, useScrollState, useSpotlight, useTheme } from './hooks'
 
@@ -32,9 +31,8 @@ export default function App() {
         <Marquee />
         <Banner />
         <About />
-        <Services onPick={setFilter} />
+        <Skills onPick={setFilter} />
         <Projects filter={filter} onFilter={setFilter} />
-        <Toolkit />
         <Certifications />
         <Resume />
         <Contact />
