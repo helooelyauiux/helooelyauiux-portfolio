@@ -12,7 +12,7 @@ export default function Resume() {
     <section id="resume" className="wrap section grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
       <div data-r="left">
         <Label accent="purple">RÉSUMÉ</Label>
-        <h2 className="big max-w-[620px] !text-fg">The short version, <em className="serif-accent text-pink">on paper.</em></h2>
+        <h2 className="big max-w-[620px] !text-fg">The short version, <em className="serif-accent text-teal">on paper.</em></h2>
         <p className="lead mt-7 max-w-[491px]">Education, skills and selected work in one page. Read it here or take a copy with you.</p>
         <div className="mt-10 flex flex-wrap gap-4">
           <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="btn btn-light">
