@@ -12,7 +12,7 @@ export default function Resume() {
     <section id="resume" className="wrap section grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
       <div data-r="left">
         <Label accent="purple">RÉSUMÉ</Label>
-        <h2 className="big max-w-[620px] !text-fg">The short version, <em className="serif-accent text-pink [text-shadow:0_0_28px_#f5449ab3]">on paper.</em></h2>
+        <h2 className="big max-w-[620px] !text-fg">The short version, <em className="serif-accent text-pink">on paper.</em></h2>
         <p className="lead mt-7 max-w-[491px]">Education, skills and selected work in one page. Read it here or take a copy with you.</p>
         <div className="mt-10 flex flex-wrap gap-4">
           <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="btn btn-light">
@@ -28,7 +28,7 @@ export default function Resume() {
       </div>
 
       <div data-r="right" className="group relative mx-auto w-full max-w-[460px]">
-        <div className="absolute -inset-8 rounded-full bg-violet/25 blur-3xl" aria-hidden />
+        <div className="absolute -inset-8 rounded-full bg-violet/10 blur-3xl" aria-hidden />
         <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-2xl border border-line bg-surface transition-transform duration-500 group-hover:translate-x-6 group-hover:rotate-6" aria-hidden />
         <button
           type="button"
@@ -100,7 +100,7 @@ function Viewer({ url, onClose }: { url: string; onClose: () => void }) {
         aria-modal="true"
         aria-label="Resume"
         tabIndex={-1}
-        className="relative flex h-[92vh] w-full max-w-[960px] flex-col overflow-hidden rounded-[24px] border border-lilac/50 bg-bg shadow-[0_0_60px_#4b248e] outline-none [animation:mpop_.32s_cubic-bezier(.2,.8,.2,1)]"
+        className="relative flex h-[92vh] w-full max-w-[960px] flex-col overflow-hidden rounded-[24px] border border-lilac/50 bg-bg shadow-[0_20px_60px_#000000b3] outline-none [animation:mpop_.32s_cubic-bezier(.2,.8,.2,1)]"
       >
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
           <h2 className="font-mono text-sm tracking-wide text-soft">Elya-Resume.pdf</h2>

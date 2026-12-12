@@ -12,7 +12,7 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative mx-auto w-full max-w-[1523px] overflow-x-clip px-[5%] pb-10 pt-40 md:px-[74px] md:pt-[190px]">
-      <div className="aurora pointer-events-none absolute -left-24 top-24 size-[420px] rounded-full bg-violet/30 blur-[120px]" aria-hidden />
+      <div className="aurora pointer-events-none absolute -left-24 top-24 size-[420px] rounded-full bg-violet/20 blur-[120px]" aria-hidden />
       <div ref={blob} className="pointer-events-none absolute -right-14 top-48 w-[250px] opacity-90 sm:right-0 sm:w-[340px] md:right-10 md:top-52 md:w-[420px] lg:right-[130px] lg:w-[500px]" aria-hidden>
         <img className="blob block h-auto w-full max-w-none" src="/assets/blob.webp" alt="" width={729} height={850} fetchPriority="high" />
       </div>

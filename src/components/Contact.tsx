@@ -45,7 +45,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="wrap section grid items-center gap-14 lg:grid-cols-[825fr_570fr] lg:gap-[72px]">
-      <form onSubmit={submit} noValidate data-r="left" className="rounded-[40px] border border-soft/50 bg-panel/60 p-7 shadow-[0_0_22px_1px_#4b248e,inset_0_0_7px_#c8a8ff33] backdrop-blur-md md:rounded-[56px] md:p-12">
+      <form onSubmit={submit} noValidate data-r="left" className="rounded-[40px] border border-lilac/50 bg-panel/60 p-7 shadow-[0_10px_30px_#00000066] backdrop-blur-md md:rounded-[56px] md:p-12">
         <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           <label className="field">First Name<input name="first" placeholder="Juan" autoComplete="given-name" {...err('first')} /><Msg k="first" /></label>
           <label className="field">Last Name<input name="last" placeholder="Dela Cruz" autoComplete="family-name" {...err('last')} /><Msg k="last" /></label>
@@ -53,13 +53,13 @@ export default function Contact() {
           <label className="field">Contact Number<input type="tel" name="phone" placeholder="09123456789" autoComplete="tel" /></label>
         </div>
         <label className="field mt-8">Message<textarea name="message" placeholder="Tell me about your idea…" {...err('message')} /><Msg k="message" /></label>
-        <button className="mt-9 h-16 w-full cursor-pointer rounded-full bg-btn text-lg font-semibold tracking-wide text-btn-fg shadow-[inset_0_0_6px_#ffffff7d] transition hover:-translate-y-0.5 hover:shadow-[0_0_34px_color-mix(in_srgb,var(--btn-bg)_60%,transparent)]">Send message</button>
+        <button className="mt-9 h-16 w-full cursor-pointer rounded-full bg-btn text-lg font-semibold tracking-wide text-btn-fg transition hover:-translate-y-0.5">Send message</button>
         <p role="status" aria-live="polite" className="mt-4 min-h-[22px] text-center font-mono text-sm text-muted">{status}</p>
       </form>
 
       <div data-r="right" className="order-first lg:order-none">
         <Label accent="teal">SAY HELLO :)</Label>
-        <h2 className="big !mt-9 !font-bold">Have something <em className="serif-accent font-semibold text-pink [text-shadow:0_0_28px_#f5449ab3]">interesting</em> in mind?</h2>
+        <h2 className="big !mt-9 !font-bold">Have something <em className="serif-accent font-semibold text-pink">interesting</em> in mind?</h2>
         <p className="lead mt-8">Tell me the rough idea. I’ll bring the curiosity, good questions, and probably a moodboard.</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a href={`mailto:${profile.email}`} className="text-lg text-muted underline decoration-pink/60 underline-offset-4 transition hover:text-fg">{profile.email}</a>

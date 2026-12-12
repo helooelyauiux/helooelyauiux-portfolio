@@ -14,11 +14,11 @@
   --color-line: var(--line);
   --color-btn: var(--btn-bg);
   --color-btn-fg: var(--btn-fg);
-  --color-pink: #f5449a;
-  --color-violet: #8138ff;
-  --color-lilac: #ad7dff;
-  --color-teal: #00c8be;
-  --color-amber: #f59e0b;
+  --color-pink: var(--pink);
+  --color-violet: var(--violet);
+  --color-lilac: var(--lilac);
+  --color-teal: var(--teal);
+  --color-amber: var(--amber);
 }
 
 :root {
@@ -31,6 +31,13 @@
   --line: rgba(242, 242, 242, 0.2);
   --btn-bg: #f2f2f2;
   --btn-fg: #000;
+
+  /* Brand colors: the ONE place each color is defined. Use these everywhere. */
+  --pink: #f5449a;
+  --violet: #8138ff;
+  --lilac: #ad7dff;
+  --teal: #00c8be;
+  --amber: #f59e0b;
 }
 html.light {
   --bg: #f8f6fc;
@@ -45,10 +52,10 @@ html.light {
 }
 
 /* Accent palettes used by cards, dots and project covers */
-.acc-pink { --c: #ec4899; --glow: #da0069; }
-.acc-purple { --c: #8138ff; --glow: #4803bf; }
-.acc-teal { --c: #00c8be; --glow: #00c8be; }
-.acc-amber { --c: #f59e0b; --glow: #e99200; }
+.acc-pink { --c: var(--pink); --glow: #da0069; }
+.acc-purple { --c: var(--violet); --glow: #4803bf; }
+.acc-teal { --c: var(--teal); --glow: #00c8be; }
+.acc-amber { --c: var(--amber); --glow: #e99200; }
 .acc-indigo { --c: #6366f1; --glow: #4338ca; }
 
 @layer base {
@@ -66,11 +73,11 @@ html.light {
     transition: background 0.4s, color 0.4s;
   }
   :focus-visible {
-    outline: 2px solid #ad7dff;
+    outline: 2px solid var(--lilac);
     outline-offset: 3px;
   }
   ::selection {
-    background: #8138ff;
+    background: var(--violet);
     color: #fff;
   }
 }
@@ -85,7 +92,7 @@ html.light {
   }
   .dot {
     width: 13px; height: 13px; border-radius: 50%; flex: none;
-    background: var(--c); box-shadow: 0 0 10px var(--c), 0 0 22px var(--c);
+    background: var(--c); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent);
     animation: pulse 3s ease-in-out infinite;
   }
   .big {
@@ -101,23 +108,22 @@ html.light {
   }
   .btn:hover { transform: translateY(-4px) scale(1.03); }
   .btn-light { background: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0 0 4px #00000040; }
-  .btn-light:hover { box-shadow: 0 0 34px color-mix(in srgb, var(--btn-bg) 55%, transparent); }
   .btn-ghost { border: 1px solid var(--line); color: var(--soft); background: color-mix(in srgb, var(--surface) 70%, transparent); }
-  .btn-ghost:hover { color: var(--fg); border-color: var(--fg); box-shadow: 0 0 26px color-mix(in srgb, var(--fg) 22%, transparent); }
-  .btn-amber { background: #ffa204; color: #1f1f1f; height: 56px; box-shadow: inset 0 0 4px #e99200; }
-  .btn-amber:hover { box-shadow: 0 0 34px #ffa204; }
+  .btn-ghost:hover { color: var(--fg); border-color: var(--fg); }
+  .btn-amber { background: var(--amber); color: #1f1f1f; height: 56px; }
+  .btn-amber:hover { filter: brightness(1.08); }
 
   .glow-card {
     position: relative;
-    border: 1px solid color-mix(in srgb, var(--c) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
     background: color-mix(in srgb, var(--c) 7%, var(--surface));
-    box-shadow: inset 0 0 4px 1px color-mix(in srgb, var(--glow) 70%, transparent), 0 0 10px color-mix(in srgb, var(--glow) 55%, transparent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s, border-color 0.45s;
   }
   .glow-card:hover, .glow-card:focus-within {
     transform: translateY(-8px);
     border-color: var(--c);
-    box-shadow: inset 0 0 10px 3px color-mix(in srgb, var(--glow) 85%, transparent), 0 0 46px color-mix(in srgb, var(--glow) 80%, transparent);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--c) 18%, rgba(0, 0, 0, 0.4));
   }
   html.light .glow-card {
     background: color-mix(in srgb, var(--c) 9%, #fff);
@@ -139,7 +145,7 @@ html.light {
     padding: 4px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent);
     transition: all 0.3s; cursor: default;
   }
-  .chip:hover { color: var(--fg); border-color: #ad7dff; box-shadow: 0 0 14px #8138ff; transform: translateY(-3px); }
+  .chip:hover { color: var(--fg); border-color: var(--lilac); transform: translateY(-3px); }
 
   .field {
     display: block; font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.04em; color: var(--muted);
@@ -152,7 +158,7 @@ html.light {
   }
   .field textarea { height: 160px; padding: 16px; resize: none; }
   .field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-  .field input:focus, .field textarea:focus { border-color: #ad7dff; box-shadow: 0 0 20px #8b5cf6a0; }
+  .field input:focus, .field textarea:focus { border-color: var(--lilac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lilac) 25%, transparent); }
   .field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border-color: #f5449a; }
 }
 
@@ -171,10 +177,9 @@ html.light {
 .role { animation: roleIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .aurora { animation: drift 14s ease-in-out infinite; }
 
-.hero-title { text-shadow: 0 0 10px rgba(255, 255, 255, 0.14); }
-html.light .hero-title { text-shadow: none; }
-.hero-em { text-shadow: 0 0 12px rgba(255, 66, 159, 0.9), 0 0 40px rgba(245, 68, 154, 0.5); }
-html.light .hero-em { text-shadow: 0 0 24px rgba(245, 68, 154, 0.25); }
+/* The one glow left on the site: a soft pink halo on the hero's highlighted word */
+.hero-em { text-shadow: 0 0 18px color-mix(in srgb, var(--pink) 35%, transparent); }
+html.light .hero-em { text-shadow: none; }
 
 /* Scroll reveal: blocks animate in when they enter the screen (scrolling down OR up)
    and reset quickly when they leave. Only active when JS has marked the document. */
@@ -208,19 +213,17 @@ html.js [data-r].in > [data-k] {
   .role { animation: none; }
 }
 
-.title-glow { text-shadow: 0 0 10px rgba(255, 255, 255, 0.12); }
-html.light .title-glow { text-shadow: none; }
 
 /* Project popup scrollbar: slim and tinted with the card's own color (--c) */
 [role='dialog'] {
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--c, #ad7dff) transparent;
+  scrollbar-color: var(--c, var(--lilac)) transparent;
 }
 [role='dialog']::-webkit-scrollbar { width: 10px; }
 [role='dialog']::-webkit-scrollbar-track { background: transparent; margin: 28px 0; }
 [role='dialog']::-webkit-scrollbar-thumb {
-  background: var(--c, #ad7dff);
+  background: var(--c, var(--lilac));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;

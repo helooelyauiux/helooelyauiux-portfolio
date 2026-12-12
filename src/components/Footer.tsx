@@ -8,7 +8,7 @@ export default function Footer() {
       <div data-r className="mx-auto flex max-w-[1368px] flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
         <Logo className="scale-110" />
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-3 font-mono text-sm text-soft">
-          {navLinks.map((l) => <a key={l.id} href={`#${l.id}`} className="transition hover:text-fg hover:[text-shadow:0_0_12px_currentColor]">{l.label}</a>)}
+          {navLinks.map((l) => <a key={l.id} href={`#${l.id}`} className="transition hover:text-fg">{l.label}</a>)}
         </nav>
         <a href="#home" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-xs text-soft transition hover:border-fg hover:text-fg">
           Back to top <ArrowUp className="size-4" />

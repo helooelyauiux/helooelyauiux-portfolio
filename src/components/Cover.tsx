@@ -17,7 +17,7 @@ export default function Cover({ type, accent, large = false, src }: { type: Proj
       ) : (
         <>
           <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
-          <div className="absolute -right-10 -top-10 size-56 rounded-full bg-white/20 blur-3xl" />
+          <div className="absolute -right-10 -top-10 size-56 rounded-full bg-white/10 blur-3xl" />
 
           {type === 'web' && (
             <div className={`absolute left-1/2 top-[18%] w-[72%] -translate-x-1/2 rounded-2xl border border-white/30 bg-black/45 p-3 shadow-2xl backdrop-blur transition-transform duration-700 group-hover:-translate-y-3 group-hover:scale-[1.03] ${large ? 'h-[78%]' : 'h-[88%]'}`}>

@@ -32,7 +32,7 @@ export default function Projects({ filter, onFilter }: { filter: Filter; onFilte
             type="button"
             aria-pressed={filter === key}
             onClick={() => onFilter(key)}
-            className="cursor-pointer rounded-full border border-soft/35 px-5 py-2.5 font-mono text-sm tracking-wide text-soft transition hover:border-fg hover:text-fg aria-pressed:border-btn aria-pressed:bg-btn aria-pressed:text-btn-fg aria-pressed:shadow-[0_0_18px_#ffffff40]"
+            className="cursor-pointer rounded-full border border-soft/35 px-5 py-2.5 font-mono text-sm tracking-wide text-soft transition hover:border-fg hover:text-fg aria-pressed:border-btn aria-pressed:bg-btn aria-pressed:text-btn-fg"
           >
             {label}
           </button>
@@ -114,7 +114,7 @@ function CaseStudy({ p, list, onClose, onNav }: { p: Project; list: Project[]; o
         aria-modal="true"
         aria-labelledby="cs-title"
         tabIndex={-1}
-        className={`acc-${p.accent} relative max-h-[92vh] w-full max-w-[940px] overflow-auto rounded-[28px] border border-[var(--c)]/60 bg-bg text-fg shadow-[0_0_60px_color-mix(in_srgb,var(--glow)_55%,transparent)] outline-none [animation:mpop_.32s_cubic-bezier(.2,.8,.2,1)]`}
+        className={`acc-${p.accent} relative max-h-[92vh] w-full max-w-[940px] overflow-auto rounded-[28px] border border-[var(--c)]/60 bg-bg text-fg shadow-[0_20px_60px_#000000b3] outline-none [animation:mpop_.32s_cubic-bezier(.2,.8,.2,1)]`}
       >
         <button onClick={onClose} aria-label="Close case study" className="absolute right-4 top-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/50 bg-black/60 text-white transition hover:bg-white hover:text-black">
           <Close className="size-5" />

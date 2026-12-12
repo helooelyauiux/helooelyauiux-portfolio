@@ -4,9 +4,9 @@ import { burst, goToProjects, skillFilter } from '../fun'
 
 type Item = { name: string; c: string; f: Filter }
 
-const colors = ['#a78bfa', '#2dd4bf', '#fbbf24']
+const colors = ['var(--lilac)', 'var(--teal)', 'var(--amber)']
 const all: Item[] = skills.flatMap(([, items], g) => items.map((name) => ({ name, c: colors[g % colors.length], f: skillFilter(name, g) })))
-const extra: Item[] = ['Photography', 'Accessibility', 'UX Research', 'Visual Storytelling'].map((name) => ({ name, c: '#f5449a', f: skillFilter(name, -1) }))
+const extra: Item[] = ['Photography', 'Accessibility', 'UX Research', 'Visual Storytelling'].map((name) => ({ name, c: 'var(--pink)', f: skillFilter(name, -1) }))
 const rowA = all.filter((_, i) => i % 2 === 0).concat(extra.slice(0, 2))
 const rowB = all.filter((_, i) => i % 2 === 1).concat(extra.slice(2))
 
@@ -74,9 +74,9 @@ function Row({ items, dir, onPick }: { items: Item[]; dir: 1 | -1; onPick: (f: F
                 onPick(s.f)
                 setTimeout(goToProjects, 350)
               }}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[color-mix(in_srgb,var(--g)_45%,transparent)] bg-[color-mix(in_srgb,var(--g)_10%,transparent)] px-5 py-2 font-mono text-sm text-fg transition duration-300 hover:-translate-y-1.5 hover:-rotate-3 hover:scale-110 hover:border-[var(--g)] hover:shadow-[0_0_22px_var(--g)] active:scale-95"
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-[color-mix(in_srgb,var(--g)_45%,transparent)] bg-[color-mix(in_srgb,var(--g)_10%,transparent)] px-5 py-2 font-mono text-sm text-fg transition duration-300 hover:-translate-y-1.5 hover:-rotate-3 hover:scale-110 hover:border-[var(--g)] active:scale-95"
             >
-              <i className="size-2 rounded-full bg-[var(--g)] shadow-[0_0_8px_var(--g)]" />
+              <i className="size-2 rounded-full bg-[var(--g)]" />
               {s.name}
             </button>
           )

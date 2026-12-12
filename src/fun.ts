@@ -17,7 +17,7 @@ export function burst(el: HTMLElement, color: string) {
     const dot = document.createElement('i')
     Object.assign(dot.style, {
       position: 'fixed', left: `${cx}px`, top: `${cy}px`, width: '8px', height: '8px', borderRadius: '50%',
-      background: color, boxShadow: `0 0 10px ${color}`, pointerEvents: 'none', zIndex: '300',
+      background: color, pointerEvents: 'none', zIndex: '300',
     })
     document.body.appendChild(dot)
     const a = (Math.PI * 2 * i) / 12 + Math.random() * 0.5

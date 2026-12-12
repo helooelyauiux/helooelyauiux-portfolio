@@ -52,9 +52,9 @@ export default function Certifications() {
       {/* ---------- Left: text + controls ---------- */}
       <div data-r="left">
         <Label accent="amber">CERTIFICATIONS</Label>
-        <h2 className="big max-w-[620px] title-glow">
+        <h2 className="big max-w-[620px]">
           Credentials that back up what I{' '}
-          <em className="serif-accent text-amber [text-shadow:0_0_18px_#f59e0b59]">design, build, and keep learning.</em>
+          <em className="serif-accent text-amber">design, build, and keep learning.</em>
         </h2>
         <p className="lead mt-7 max-w-[520px]">
           A small collection of certifications and courses that back up my skills, starting with the fundamentals of IT and growing from there.
@@ -75,7 +75,7 @@ export default function Certifications() {
                 type="button"
                 onClick={next}
                 aria-label="Next certificate"
-                className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-amber text-black shadow-[0_0_22px_#f59e0b59] transition hover:brightness-110"
+                className="flex size-12 cursor-pointer items-center justify-center rounded-full bg-amber text-black transition hover:brightness-110"
               >
                 <Arrow className="size-5" />
               </button>
@@ -97,7 +97,7 @@ export default function Certifications() {
                 >
                   <span
                     className={`block h-1 rounded-full transition ${
-                      n === i ? 'bg-amber shadow-[0_0_10px_#f59e0b]' : n < i ? 'bg-amber/45' : 'bg-line group-hover:bg-muted'
+                      n === i ? 'bg-amber' : n < i ? 'bg-amber/45' : 'bg-line group-hover:bg-muted'
                     }`}
                   />
                 </button>
@@ -109,7 +109,7 @@ export default function Certifications() {
 
       {/* ---------- Right: the card pile ---------- */}
       <div data-r="right" className="relative mx-auto w-full max-w-[560px] pb-14 pt-6">
-        <div className="pointer-events-none absolute inset-x-6 top-10 bottom-10 rounded-full bg-violet/25 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-6 top-10 bottom-10 rounded-full bg-violet/10 blur-3xl" aria-hidden />
 
         {/* All cards share one grid cell, so the pile is as tall as the tallest card */}
         <div className="relative grid">
@@ -127,7 +127,7 @@ export default function Certifications() {
                 key={c.title}
                 aria-hidden={!front}
                 style={style}
-                className={`col-start-1 row-start-1 flex flex-col rounded-[30px] border border-lilac/50 bg-panel p-5 shadow-[0_0_40px_#4b248e80] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:p-6 ${
+                className={`col-start-1 row-start-1 flex flex-col rounded-[30px] border border-lilac/50 bg-panel p-5 shadow-[0_10px_30px_#00000066] transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none md:p-6 ${
                   k === 0 && !flying ? '' : 'pointer-events-none'
                 }`}
               >
