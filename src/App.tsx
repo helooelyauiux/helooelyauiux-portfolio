@@ -12,6 +12,7 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 import { navLinks, type Filter } from './data'
 import { initInteractions } from './interactions'
+import { initTyping } from './typing'
 import { useReveal, useScrollState, useSpotlight, useTheme } from './hooks'
 
 const ids = navLinks.map((l) => l.id)
@@ -20,6 +21,7 @@ export default function App() {
   useReveal()
   useSpotlight()
   useEffect(() => initInteractions(), [])
+  useEffect(() => initTyping(), [])
   const { active, scrolled, progress, past } = useScrollState(ids)
   const { light, toggle } = useTheme()
   const [filter, setFilter] = useState<Filter>('all')
