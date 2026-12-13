@@ -37,10 +37,10 @@ export function initInteractions() {
   const wrap = document.createElement('div')
   Object.assign(wrap.style, { position: 'fixed', left: '0', top: '0', width: '0', height: '0', pointerEvents: 'none', zIndex: '400' })
   wrap.setAttribute('aria-hidden', 'true')
-  const glow = 'radial-gradient(circle, color-mix(in srgb, var(--amber) 85%, transparent) 0%, color-mix(in srgb, var(--amber) 35%, transparent) 40%, transparent 70%)'
+  const glow = 'radial-gradient(circle, color-mix(in srgb, var(--pink) 60%, transparent) 0%, color-mix(in srgb, var(--pink) 20%, transparent) 40%, transparent 70%)'
   const ring = document.createElement('div')
   Object.assign(ring.style, {
-    position: 'absolute', left: '0', top: '0', width: '34px', height: '34px', borderRadius: '50%',
+    position: 'absolute', left: '0', top: '0', width: '40px', height: '40px', borderRadius: '50%',
     background: glow, transform: 'translate(-50%, -50%)', opacity: '0',
     transition: 'width .25s, height .25s, opacity .25s',
   })
@@ -70,7 +70,7 @@ export function initInteractions() {
     const nowHot = !!t.closest(hotSelector)
     if (nowHot !== hot) {
       hot = nowHot
-      ring.style.width = ring.style.height = hot ? '58px' : '34px'
+      ring.style.width = ring.style.height = hot ? '58px' : '40px'
     }
 
     const btn = t.closest<HTMLElement>('.btn')
