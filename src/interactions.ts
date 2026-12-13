@@ -37,18 +37,14 @@ export function initInteractions() {
   const wrap = document.createElement('div')
   Object.assign(wrap.style, { position: 'fixed', left: '0', top: '0', width: '0', height: '0', pointerEvents: 'none', zIndex: '400' })
   wrap.setAttribute('aria-hidden', 'true')
+  const glow = 'radial-gradient(circle, color-mix(in srgb, var(--amber) 85%, transparent) 0%, color-mix(in srgb, var(--amber) 35%, transparent) 40%, transparent 70%)'
   const ring = document.createElement('div')
   Object.assign(ring.style, {
     position: 'absolute', left: '0', top: '0', width: '34px', height: '34px', borderRadius: '50%',
-    border: '1.5px solid var(--lilac)', transform: 'translate(-50%, -50%)', opacity: '0',
-    transition: 'width .25s, height .25s, background .25s, opacity .25s',
+    background: glow, transform: 'translate(-50%, -50%)', opacity: '0',
+    transition: 'width .25s, height .25s, opacity .25s',
   })
-  const dot = document.createElement('div')
-  Object.assign(dot.style, {
-    position: 'absolute', left: '0', top: '0', width: '6px', height: '6px', borderRadius: '50%',
-    background: 'var(--pink)', transform: 'translate(-50%, -50%)', opacity: '0', transition: 'opacity .25s',
-  })
-  wrap.append(ring, dot)
+  wrap.append(ring)
   document.body.appendChild(wrap)
 
   let x = -100, y = -100, rx = -100, ry = -100, raf = 0
@@ -57,8 +53,6 @@ export function initInteractions() {
     ry += (y - ry) * 0.2
     ring.style.left = `${rx}px`
     ring.style.top = `${ry}px`
-    dot.style.left = `${x}px`
-    dot.style.top = `${y}px`
     raf = requestAnimationFrame(loop)
   }
   raf = requestAnimationFrame(loop)
@@ -69,7 +63,6 @@ export function initInteractions() {
     x = e.clientX
     y = e.clientY
     ring.style.opacity = '1'
-    dot.style.opacity = '1'
 
     const t = e.target
     if (!(t instanceof Element)) return
@@ -78,7 +71,6 @@ export function initInteractions() {
     if (nowHot !== hot) {
       hot = nowHot
       ring.style.width = ring.style.height = hot ? '58px' : '34px'
-      ring.style.background = hot ? 'color-mix(in srgb, var(--lilac) 14%, transparent)' : 'transparent'
     }
 
     const btn = t.closest<HTMLElement>('.btn')
@@ -92,7 +84,6 @@ export function initInteractions() {
   const onOut = (e: MouseEvent) => {
     if (e.relatedTarget) return // still inside the page
     ring.style.opacity = '0'
-    dot.style.opacity = '0'
     releaseMagnet()
   }
   document.addEventListener('pointermove', onMove)
