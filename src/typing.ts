@@ -5,20 +5,27 @@
  * every time the heading scrolls into view (down OR up). Colors, italics and line breaks
  * are kept because only the text itself is split, never the tags around it.
  *
- * Skipped for people who prefer reduced motion. Returns a cleanup function that puts the
- * original text back.
+ * Safe by default: headings stay fully visible. A heading is only hidden (armed) when it is
+ * about to scroll into view, then typed, and made visible again once it is far off screen.
+ * Letters are revealed from the clock, not from per-letter CSS animations: if the browser
+ * is busy and drops frames, the next frame reveals every letter that is due, so none can
+ * ever be skipped. Skipped for people who prefer reduced motion. Returns a cleanup function
+ * that puts the original text back.
  */
 const SELECTOR = 'h1.hero-title, h2.big'
 const SPEED = 34 // ms per letter
 const MAX_TOTAL = 2200 // a long heading never takes longer than this to type (ms)
+const START_DELAY = 220 // ms to wait after the heading appears
+
+type State = { letters: HTMLElement[]; step: number; phase: 'idle' | 'wait' | 'typing' | 'done'; timer?: number; raf?: number }
 
 export function initTyping() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
 
   const undo: Array<() => void> = []
-  const heads = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR))
+  const states = new Map<HTMLElement, State>()
 
-  for (const head of heads) {
+  for (const head of Array.from(document.querySelectorAll<HTMLElement>(SELECTOR))) {
     // Collect the text pieces first (so we don't edit the tree while walking it)
     const walker = document.createTreeWalker(head, NodeFilter.SHOW_TEXT)
     const nodes: Text[] = []
@@ -28,11 +35,7 @@ export function initTyping() {
     }
     if (!nodes.length) continue
 
-    const total = nodes.reduce((sum, n) => sum + n.data.length, 0)
-    head.style.setProperty('--s', `${Math.max(12, Math.min(SPEED, MAX_TOTAL / total))}ms`)
-
-    let i = 0
-    let lastLetter: HTMLElement | null = null
+    const letters: HTMLElement[] = []
 
     for (const node of nodes) {
       const wrap = document.createElement('span')
@@ -49,7 +52,6 @@ export function initTyping() {
         if (!part) continue
         if (/^\s+$/.test(part)) {
           visual.append(document.createTextNode(part))
-          i += part.length
           continue
         }
         // Each word stays in one piece so lines only ever break between words
@@ -59,9 +61,8 @@ export function initTyping() {
           const letter = document.createElement('span')
           letter.className = 'tw-c'
           letter.textContent = ch
-          letter.style.setProperty('--i', String(i++))
           word.append(letter)
-          lastLetter = letter
+          letters.push(letter)
         }
         visual.append(word)
       }
@@ -71,37 +72,86 @@ export function initTyping() {
       undo.push(() => wrap.replaceWith(node))
     }
 
-    lastLetter?.classList.add('tw-last')
-    undo.push(() => {
-      head.classList.remove('tw-on')
-      head.style.removeProperty('--s')
-    })
+    states.set(head, { letters, step: Math.max(12, Math.min(SPEED, MAX_TOTAL / letters.length)), phase: 'idle' })
   }
 
-  // Start typing when a heading is on screen, reset it when it has fully left
-  const timers = new Map<Element, number>()
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        const el = e.target as HTMLElement
-        if (e.intersectionRatio >= 0.35) {
-          if (!el.classList.contains('tw-on') && !timers.has(el)) {
-            timers.set(el, window.setTimeout(() => { el.classList.add('tw-on'); timers.delete(el) }, 220))
-          }
-        } else if (e.intersectionRatio === 0) {
-          window.clearTimeout(timers.get(el))
-          timers.delete(el)
-          el.classList.remove('tw-on')
+  /** Back to the normal, fully visible heading. */
+  const disarm = (head: HTMLElement, st: State) => {
+    window.clearTimeout(st.timer)
+    cancelAnimationFrame(st.raf ?? 0)
+    st.timer = st.raf = undefined
+    st.phase = 'idle'
+    for (const l of st.letters) l.classList.remove('tw-v', 'tw-cur', 'tw-end')
+    head.classList.remove('tw-armed')
+  }
+
+  /** Hide the letters, ready to be typed. */
+  const arm = (head: HTMLElement, st: State) => {
+    if (st.phase === 'idle') head.classList.add('tw-armed')
+  }
+
+  const play = (head: HTMLElement, st: State) => {
+    if (st.phase !== 'idle') return
+    head.classList.add('tw-armed')
+    st.phase = 'wait'
+    st.timer = window.setTimeout(() => {
+      st.phase = 'typing'
+      const t0 = performance.now()
+      let shown = 0
+      const tick = () => {
+        // How many letters are due by now. Catches up after a slow frame instead of skipping.
+        const due = Math.min(st.letters.length, Math.floor((performance.now() - t0) / st.step) + 1)
+        while (shown < due) {
+          if (shown > 0) st.letters[shown - 1].classList.remove('tw-cur')
+          st.letters[shown].classList.add('tw-v', 'tw-cur')
+          shown++
+        }
+        if (shown < st.letters.length) {
+          st.raf = requestAnimationFrame(tick)
+        } else {
+          const last = st.letters[st.letters.length - 1]
+          last.classList.remove('tw-cur')
+          last.classList.add('tw-end') // caret blinks a few times, then goes away
+          st.phase = 'done'
         }
       }
+      tick()
+    }, START_DELAY)
+  }
+
+  // 1. Just before a heading scrolls into view (above OR below), hide it so it can be typed.
+  //    Once it is far away again it becomes a normal visible heading.
+  const zone = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const head = e.target as HTMLElement
+        const st = states.get(head)
+        if (!st) continue
+        if (e.isIntersecting) arm(head, st)
+        else disarm(head, st)
+      }
     },
-    { threshold: [0, 0.35] },
+    { rootMargin: '30% 0px 30% 0px', threshold: 0 },
   )
-  heads.forEach((h) => io.observe(h))
+
+  // 2. When enough of it is on screen, type it.
+  const view = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const head = e.target as HTMLElement
+        const st = states.get(head)
+        if (st && e.intersectionRatio >= 0.35) play(head, st)
+      }
+    },
+    { threshold: [0.35] },
+  )
+
+  states.forEach((_, head) => { zone.observe(head); view.observe(head) })
 
   return () => {
-    io.disconnect()
-    timers.forEach((t) => window.clearTimeout(t))
+    zone.disconnect()
+    view.disconnect()
+    states.forEach((st, head) => disarm(head, st))
     undo.reverse().forEach((f) => f())
   }
 }

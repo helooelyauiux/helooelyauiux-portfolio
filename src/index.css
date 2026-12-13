@@ -239,10 +239,12 @@ html.js [data-r].in > [data-k] {
   background-clip: padding-box;
 }
 
-/* Typing headings (see src/typing.ts): letters appear one by one with a travelling caret */
+/* Typing headings (see src/typing.ts). Headings are visible by default; they are only
+   hidden (.tw-armed) just before they scroll into view, then typed letter by letter. */
 .tw-w { display: inline-block; white-space: nowrap; }
-.tw-c { position: relative; opacity: 0; transition: opacity 0.12s ease; }
-.tw-v { opacity: 1; }
+.tw-c { position: relative; }
+.tw-armed .tw-c { opacity: 0; transition: opacity 0.12s ease; }
+.tw-armed .tw-v { opacity: 1; }
 .tw-c::after {
   content: ''; position: absolute; right: -0.03em; top: 0.08em; bottom: 0.08em; width: 0.05em;
   background: currentColor; opacity: 0; pointer-events: none;
