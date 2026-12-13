@@ -14,14 +14,14 @@ export default function About() {
   return (
     <section id="about" className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-[86px]">
       <div data-r="left" className="relative mx-auto w-full max-w-[420px]">
-        <div className="absolute -inset-6 rounded-[56px] bg-violet/15 blur-3xl" aria-hidden />
+        <div className="pulse-glow absolute -inset-6 rounded-[56px] bg-violet/25 blur-3xl" aria-hidden />
         {/* Click the photo: it flips around and shows the other photo on its back */}
         <button
           type="button"
           onClick={(e) => { burst(e.currentTarget, 'var(--lilac)'); setFlipped((f) => !f) }}
           aria-label={flipped ? 'Flip photo back to color' : 'Flip photo to black and white'}
           aria-pressed={flipped}
-          className="relative block h-[480px] w-full cursor-pointer border-0 bg-transparent p-0 text-left transition-transform duration-300 hover:-translate-y-1 md:h-[540px]"
+          className="pulse relative block h-[480px] w-full cursor-pointer border-0 bg-transparent p-0 text-left transition-transform duration-300 hover:-translate-y-1 md:h-[540px]"
           style={{ perspective: '1400px' }}
         >
           <div
