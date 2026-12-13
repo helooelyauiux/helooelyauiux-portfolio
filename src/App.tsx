@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import About from './components/About'
 import Banner from './components/Banner'
 import Certifications from './components/Certifications'
@@ -11,6 +11,7 @@ import Resume from './components/Resume'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import { navLinks, type Filter } from './data'
+import { initInteractions } from './interactions'
 import { useReveal, useScrollState, useSpotlight, useTheme } from './hooks'
 
 const ids = navLinks.map((l) => l.id)
@@ -18,6 +19,7 @@ const ids = navLinks.map((l) => l.id)
 export default function App() {
   useReveal()
   useSpotlight()
+  useEffect(() => initInteractions(), [])
   const { active, scrolled, progress, past } = useScrollState(ids)
   const { light, toggle } = useTheme()
   const [filter, setFilter] = useState<Filter>('all')
