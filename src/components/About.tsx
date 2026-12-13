@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { burst } from '../fun'
 import { Label } from './Shared'
 
 const facts = [
@@ -7,14 +9,43 @@ const facts = [
 ]
 
 export default function About() {
+  const [flipped, setFlipped] = useState(false)
+
   return (
     <section id="about" className="wrap section grid items-center gap-12 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-[86px]">
       <div data-r="left" className="relative mx-auto w-full max-w-[420px]">
         <div className="absolute -inset-6 rounded-[56px] bg-violet/15 blur-3xl" aria-hidden />
-        <div className="relative h-[480px] overflow-hidden rounded-[40px] border border-lilac/50 bg-gradient-to-br from-panel to-bg shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26] md:h-[540px]">
-          <img src="/assets/photo.jpg" alt="Portrait of elya" loading="lazy" className="size-full object-cover [object-position:50%_25%] transition-transform duration-700 hover:scale-105" />
-        </div>
-        <div className="absolute -bottom-5 -right-3 rotate-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 font-mono text-xs text-soft shadow-xl backdrop-blur md:-right-8">
+        {/* Click the photo: it flips around and shows the other photo on its back */}
+        <button
+          type="button"
+          onClick={(e) => { burst(e.currentTarget, 'var(--lilac)'); setFlipped((f) => !f) }}
+          aria-label={flipped ? 'Flip photo back to color' : 'Flip photo to black and white'}
+          aria-pressed={flipped}
+          className="relative block h-[480px] w-full cursor-pointer border-0 bg-transparent p-0 text-left transition-transform duration-300 hover:-translate-y-1 md:h-[540px]"
+          style={{ perspective: '1400px' }}
+        >
+          <div
+            className="relative size-full transition-transform duration-[800ms] ease-[cubic-bezier(.4,.2,.2,1)] motion-reduce:duration-0"
+            style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+          >
+            <div
+              aria-hidden={flipped}
+              className="absolute inset-0 overflow-hidden rounded-[40px] border border-lilac/50 bg-panel shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26]"
+              style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+            >
+              <img src="/assets/about-color.jpg" alt="Portrait of elya" loading="lazy" draggable={false} className="size-full object-cover [object-position:50%_25%]" />
+            </div>
+            <div
+              aria-hidden={!flipped}
+              className="absolute inset-0 overflow-hidden rounded-[40px] border border-lilac/50 bg-panel shadow-[0_10px_30px_#00000066,0_0_20px_#8138ff26]"
+              style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+            >
+              <img src="/assets/about-bw.jpg" alt="Black and white portrait of elya" loading="lazy" draggable={false} className="size-full object-cover [object-position:50%_25%]" />
+            </div>
+          </div>
+          <span className="pointer-events-none absolute bottom-4 left-4 z-10 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[11px] text-soft backdrop-blur">↻ click to flip</span>
+        </button>
+        <div className="pointer-events-none absolute -bottom-5 -right-3 z-10 rotate-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 font-mono text-xs text-soft shadow-xl backdrop-blur md:-right-8">
           <span className="text-pink">●</span> 3rd year SoC student
         </div>
       </div>
