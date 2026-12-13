@@ -241,15 +241,13 @@ html.js [data-r].in > [data-k] {
 
 /* Typing headings (see src/typing.ts): letters appear one by one with a travelling caret */
 .tw-w { display: inline-block; white-space: nowrap; }
-.tw-c { position: relative; opacity: 0; }
+.tw-c { position: relative; opacity: 0; transition: opacity 0.12s ease; }
+.tw-v { opacity: 1; }
 .tw-c::after {
   content: ''; position: absolute; right: -0.03em; top: 0.08em; bottom: 0.08em; width: 0.05em;
   background: currentColor; opacity: 0; pointer-events: none;
 }
+.tw-cur::after { opacity: 1; }
+.tw-end::after { animation: twBlink 0.7s steps(1, end) 3 forwards; }
 .tw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tw-on .tw-c { animation: twShow 0.01s steps(1, end) calc(var(--i) * var(--s)) forwards; }
-.tw-on .tw-c::after { animation: twCaret var(--s) linear calc(var(--i) * var(--s)) forwards; }
-.tw-on .tw-last::after { animation: twBlink 0.7s steps(1, end) calc(var(--i) * var(--s)) 3 forwards; }
-@keyframes twShow { to { opacity: 1; } }
-@keyframes twCaret { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes twBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
