@@ -46,7 +46,7 @@ export default function About() {
           <span className="pointer-events-none absolute bottom-4 left-4 z-10 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[11px] text-soft backdrop-blur">↻ click to flip</span>
         </button>
         <div className="pointer-events-none absolute -bottom-5 -right-3 z-10 rotate-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 font-mono text-xs text-soft shadow-xl backdrop-blur md:-right-8">
-          <span className="text-pink">●</span> 3rd year SoC student
+          <span className="text-pink">●</span> Fiona Eliah Uy
         </div>
       </div>
 
